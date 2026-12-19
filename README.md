@@ -58,11 +58,11 @@
 </p>
 
 <p align="center">
-  <img src="imagens/contato.png" width="100%" alt="Vamos conversar? Aberto a novos desafios">
+  <img src="imagens/contato.png" width="100%" alt="Vamos conversar? Sempre aberto a uma boa conversa">
 </p>
 
 <p align="center">
   <a href="https://wa.me/+5511951233225"><img src="imagens/contato/whatsapp.png" width="32%" alt="WhatsApp"></a>
-  <a href="mailto:lucascarlosjobs@gmail.com?subject=Queremos%20voc%C3%AA%20na%20nossa%20equipe!"><img src="imagens/contato/email.png" width="32%" alt="E-mail"></a>
+  <a href="mailto:lucascarlosjobs@gmail.com?subject=Contato%20pelo%20GitHub"><img src="imagens/contato/email.png" width="32%" alt="E-mail"></a>
   <a href="https://www.linkedin.com/in/lucascarlosdev/"><img src="imagens/contato/linkedin.png" width="32%" alt="LinkedIn"></a>
 </p>

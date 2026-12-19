@@ -36,7 +36,7 @@ STACK_HOJE = [("Angular", "#dd0031"), ("Vue.js", "#42b883"), ("PHP", "#777bb4"),
               ("CSS / SCSS", "#cc6699"), ("Bootstrap", "#7952b3"), ("WordPress", "#21759b"), ("Git", "#f05032"), ("Figma", "#a259ff")]
 STACK_ESTUDO = [("Node.js", "#5fa04e"), ("Express", "#bbbbbb"), ("PostgreSQL", "#4169e1"), ("Prisma / ORM", "#5a67d8"),
                 ("Testes", "#c21325"), ("Docker", "#2496ed"), ("CI/CD", "#2088ff"), ("AWS", "#ff9900"),
-                ("Redis", "#ff4438"), ("Mensageria", "#ff6600"), ("Banco colunar", "#9b7bff")]
+                ("Redis", "#ff4438"), ("Mensageria", "#ff6600"), ("ClickHouse", "#faff69")]
 
 # Projetos em destaque: um card por projeto (imagens/projetos/<arquivo>.png)
 PROJETOS = [
@@ -225,9 +225,9 @@ def img_titulo_github():
 def img_contato():
     return pagina("""<div class="card" style="text-align:center;padding:40px;background:radial-gradient(100% 160% at 50% 0%,#18307f 0%,#0b1020 70%)">
  <div class="grade"></div>
- <div class="mono" style="color:var(--yel);font-size:15px;font-weight:600;position:relative">// aberto a novos desafios</div>
+ <div class="mono" style="color:var(--yel);font-size:15px;font-weight:600;position:relative">// sempre aberto a uma boa conversa</div>
  <div style="font-size:52px;font-weight:800;letter-spacing:-1.5px;margin-top:8px;position:relative">Vamos conversar?</div>
- <div style="font-size:17px;color:#b9c3e6;margin-top:6px;position:relative">Vagas, projetos ou só trocar uma ideia sobre front-end e back-end.</div>
+ <div style="font-size:17px;color:#b9c3e6;margin-top:6px;position:relative">Projetos, oportunidades ou só trocar uma ideia sobre front-end e back-end.</div>
 </div>""", 1200), 400
 
 
