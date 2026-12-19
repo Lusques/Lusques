@@ -1,0 +1,42 @@
+# Atualiza a seção "No GitHub" do README todo dia:
+# a cobrinha das contribuições e os cards "Último avanço na trilha" e "Contribuições por mês".
+name: Atualizar seção No GitHub
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 06:00 em Brasília
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cobrinha das contribuições
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            imagens/github/cobra.svg?palette=github-dark&color_snake=#ffd23f&color_dots=#151d3d,#1f3a8a,#1640d6,#4d7cff,#ffd23f
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cards no visual do README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install pillow
+          python ferramentas/atualizar_github.py
+
+      - name: Salvar se algo mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imagens/github
+          git diff --cached --quiet || (git commit -m "Atualiza a seção No GitHub" && git push)
