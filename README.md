@@ -8,18 +8,20 @@
 
   Para mudar textos, projetos ou ferramentas: edite ferramentas/gerar_imagens.py e rode
     python ferramentas/gerar_imagens.py
+  Depois aumente o ?v=N das imagens que mudaram (senão o navegador mostra a versão antiga).
+  Regra do visual: nenhum texto abaixo de 16 px na tela.
 -->
 
 <p align="center">
-  <img src="imagens/topo.png" width="100%" alt="Lucas Silva, desenvolvedor front-end pleno, reforçando a base rumo ao full stack">
+  <img src="imagens/topo.png?v=2" width="100%" alt="Lucas Silva, desenvolvedor front-end pleno, reforçando a base rumo ao full stack">
 </p>
 
 <p align="center">
-  <img src="imagens/sobre.png" width="100%" alt="Sobre mim: 5 anos de front-end com Angular, Vue.js, TypeScript e WordPress, hoje trabalhando com PHP e Yii; agora numa trilha de estudos para revisar os fundamentos, fechar lacunas e avançar para back-end, bancos de dados, arquitetura e nuvem.">
+  <img src="imagens/sobre.png?v=2" width="100%" alt="Sobre mim: 5 anos de front-end com Angular, Vue.js, TypeScript e WordPress, hoje trabalhando com PHP e Yii; agora numa trilha de estudos para revisar os fundamentos, fechar lacunas e avançar para back-end, bancos de dados, arquitetura e nuvem.">
 </p>
 
 <p align="center">
-  <img src="imagens/ferramentas.png" width="100%" alt="Ferramentas do dia a dia e o que estou estudando agora">
+  <img src="imagens/ferramentas.png?v=2" width="100%" alt="Ferramentas do dia a dia e o que estou estudando agora">
 </p>
 
 <p align="center">
@@ -30,27 +32,30 @@
 </p>
 
 <p align="center">
-  <img src="imagens/projetos.png" width="100%" alt="Projetos em destaque">
+  <img src="imagens/projetos.png?v=2" width="100%" alt="Projetos em destaque">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lusques/trilha-full-stack"><img src="imagens/projetos/trilha-full-stack.png" width="49%" alt="Trilha Full Stack"></a>
-  <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png" width="49%" alt="iGaming Dashboard"></a>
+  <a href="https://github.com/Lusques/trilha-full-stack"><img src="imagens/projetos/trilha-full-stack.png?v=2" width="49%" alt="Trilha Full Stack"></a>
+  <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png?v=2" width="49%" alt="iGaming Dashboard"></a>
 </p>
 
 <p align="center">
-  <img src="imagens/github.png" width="100%" alt="No GitHub">
+  <img src="imagens/github.png?v=2" width="100%" alt="No GitHub">
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Lusques&show_icons=true&count_private=true&include_all_commits=true&hide_rank=true&locale=pt-br&bg_color=0b1020&title_color=ffd23f&icon_color=4d7cff&text_color=e8ecf8&border_color=26315c&border_radius=16&card_width=467" width="49%" alt="Estatísticas do GitHub">
+  <img src="imagens/github/estatisticas.png" width="49%" alt="Estatísticas do GitHub">
   <a href="https://github.com/Lusques/trilha-full-stack/commits/main"><img src="imagens/github/ultimo-avanco.png" width="49%" alt="Último avanço na trilha"></a>
 </p>
 
 <p align="center">
-  <img src="imagens/github/por-mes.png" width="25.5%" alt="Contribuições por mês">
-  <img src="https://streak-stats.demolab.com?user=Lusques&locale=pt_BR&background=0b1020&border=26315c&ring=ffd23f&fire=ffd23f&currStreakNum=e8ecf8&sideNums=e8ecf8&currStreakLabel=ffd23f&sideLabels=8f99bd&dates=8f99bd&stroke=26315c&border_radius=16" width="45.5%" alt="Sequência de contribuições">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lusques&layout=donut&langs_count=6&locale=pt-br&bg_color=0b1020&title_color=ffd23f&text_color=e8ecf8&border_color=26315c&border_radius=16" width="25.5%" alt="Linguagens mais usadas">
+  <img src="imagens/github/por-mes.png" width="49%" alt="Contribuições por mês">
+  <img src="imagens/github/linguagens.png" width="49%" alt="Linguagens dos repositórios públicos">
+</p>
+
+<p align="center">
+  <img src="imagens/github/sequencia.png" width="100%" alt="Contribuições e sequência de dias seguidos">
 </p>
 
 <p align="center">
@@ -58,11 +63,11 @@
 </p>
 
 <p align="center">
-  <img src="imagens/contato.png" width="100%" alt="Vamos conversar? Sempre aberto a uma boa conversa">
+  <img src="imagens/contato.png?v=2" width="100%" alt="Vamos conversar? Sempre aberto a uma boa conversa">
 </p>
 
 <p align="center">
-  <a href="https://wa.me/+5511951233225"><img src="imagens/contato/whatsapp.png" width="32%" alt="WhatsApp"></a>
-  <a href="mailto:lucascarlosjobs@gmail.com?subject=Contato%20pelo%20GitHub"><img src="imagens/contato/email.png" width="32%" alt="E-mail"></a>
-  <a href="https://www.linkedin.com/in/lucascarlosdev/"><img src="imagens/contato/linkedin.png" width="32%" alt="LinkedIn"></a>
+  <a href="https://wa.me/+5511951233225"><img src="imagens/contato/whatsapp.png?v=2" width="32%" alt="WhatsApp"></a>
+  <a href="mailto:lucascarlosjobs@gmail.com?subject=Contato%20pelo%20GitHub"><img src="imagens/contato/email.png?v=2" width="32%" alt="E-mail"></a>
+  <a href="https://www.linkedin.com/in/lucascarlosdev/"><img src="imagens/contato/linkedin.png?v=2" width="32%" alt="LinkedIn"></a>
 </p>
