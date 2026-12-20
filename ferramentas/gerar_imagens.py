@@ -5,7 +5,7 @@ Uso:  python ferramentas/gerar_imagens.py            (gera tudo)
 
 Para mudar um texto, edite os dados abaixo e rode de novo.
 Para avançar na trilha, NÃO precisa rodar nada: troque o número em
-imagens/agora/semana-NN.png no README.md.
+imagens/agora/semana-NN.svg no README.md (versão animada; o .png parado continua sendo gerado).
 """
 import html, pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -299,6 +299,105 @@ def img_agora(n):
   <div style="font-size:16px;color:#d3d9f0;margin-top:3px;line-height:1.45">{resumo}</div></div></div>
  <div>{linhas}</div></div>""", LARG), 1400
 
+# ---------------------------------------------------------------- Agora animado (imagens/agora/semana-NN.svg)
+# Por cima da foto do card: o percentual sobe de 0% até o valor (uma vez só), a borda do círculo da fase
+# atual tem um arco girando (carregando) e a luz do círculo e do quadradinho da semana atual respira devagar.
+LUZ_C, LUZ_Q = "box-shadow:0 0 0 5px rgba(255,210,63,.18)", "box-shadow:0 0 0 3px rgba(255,210,63,.22)"
+MEDE = """<pre id="saida"></pre><script>document.fonts.ready.then(()=>setTimeout(()=>{const c=document.querySelector('%s').getBoundingClientRect();
+const r=e=>e?(b=>[b.left-c.left,b.top-c.top,b.width,b.height])(e.getBoundingClientRect()):null;
+document.getElementById('saida').textContent='@@'+JSON.stringify({card:[c.width,c.height],%s})+'@@'},2500))</script>"""
+
+
+def _medir(doc, ch):
+    import json
+    with tempfile.TemporaryDirectory() as tmp:
+        h = pathlib.Path(tmp) / "m.html"
+        h.write_text(doc, encoding="utf-8")
+        dom = subprocess.run([ch, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp}", "--virtual-time-budget=6000",
+                              "--force-device-scale-factor=3", "--window-size=900,1400", "--dump-dom", h.as_uri()],
+                             capture_output=True, text=True, encoding="utf-8").stdout
+    return json.loads(html.unescape(dom.split("@@")[1]))
+
+
+def _foto64(doc, W, H, cores, ch):
+    import base64, io
+    with tempfile.TemporaryDirectory() as tmp:
+        h = pathlib.Path(tmp) / "p.html"
+        png = pathlib.Path(tmp) / "p.png"
+        h.write_text(doc, encoding="utf-8")
+        subprocess.run([ch, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000",
+                        *(["--no-sandbox"] if sys.platform.startswith("linux") else []),
+                        f"--user-data-dir={tmp}", "--force-device-scale-factor=3", "--virtual-time-budget=6000",
+                        "--window-size=900,1400", f"--screenshot={png}", h.as_uri()], check=True, capture_output=True)
+        im = Image.open(png).convert("RGBA").crop((0, 0, round(W * 3), round(H * 3)))
+    buf = io.BytesIO()
+    im.quantize(colors=cores, method=Image.Quantize.FASTOCTREE).save(buf, "PNG", optimize=True)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def agora_animado(n, ch):
+    pct = round(n * 100 / TOTAL)
+
+    def doc(modo):
+        d = img_agora(n)[0].replace(LUZ_C, 'box-shadow:none" data-luz="c').replace(LUZ_Q, "box-shadow:none' data-luz='q")
+        # a borda do círculo atual vira um trilho apagado; o arco amarelo gira por cima
+        d = d.replace('border-color:var(--yel);color:var(--yel);box-shadow:none" data-luz',
+                      'border-color:rgba(255,210,63,.22);color:var(--yel);box-shadow:none" data-luz')
+        d = d.replace(f">{pct}%<", f"><span id='pct'>{pct}%</span><")
+        extra = "#pct{visibility:hidden}" if modo == "base" and pct else ""
+        mede = MEDE % (".card", "c:r(document.querySelector('[data-luz=c]')),q:r(document.querySelector('[data-luz=q]')),"
+                                "p:r(document.getElementById('pct'))") if modo == "medir" else ""
+        return d.replace("</body>", f"<style>{extra}</style>{mede}</body>")
+
+    def folha(medir):  # todos os percentuais de 0% até o atual, no mesmo estilo do número grande
+        v = "".join(f'<div style="display:inline-block;font-size:54px;font-weight:800;color:var(--yel);letter-spacing:-2px;'
+                    f'line-height:1;margin:0 16px 30px 0"><span class="v">{i}%</span></div>' for i in range(pct + 1))
+        mede = MEDE % (".fo", "v:[...document.querySelectorAll('.v')].map(r)") if medir else ""
+        return pagina(f'<div class="fo" style="padding:4px">{v}</div>{mede}', LARG)
+
+    m = _medir(doc("medir"), ch)
+    W, H = m["card"]
+    fundo = _foto64(doc("base"), W, H, 128, ch)
+    partes, defs = [], ""
+
+    def respira(menor, maior):
+        return (f'<animate attributeName="stroke-opacity" dur="2.8s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="0;.5;1" values="{menor};{maior};{menor}" keySplines=".45 0 .55 1;.45 0 .55 1"/>')
+
+    if m["c"]:  # círculo da fase atual: arco girando + luz
+        x, y, w, h = m["c"]
+        cx, cy, r = x + w / 2, y + h / 2, w / 2
+        L = 2 * 3.14159265 * (r - 1.25)
+        partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 1.25:.2f}" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" '
+                      f'stroke-dasharray="{L * .28:.2f} {L:.2f}"><animateTransform attributeName="transform" type="rotate" '
+                      f'from="0 {cx:.1f} {cy:.1f}" to="360 {cx:.1f} {cy:.1f}" dur="1.8s" repeatCount="indefinite"/></circle>'
+                      f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 2.5:.1f}" fill="none" stroke="#ffd23f" stroke-width="5" stroke-opacity=".18">{respira(".08", ".34")}</circle>')
+    if m["q"]:  # quadradinho da semana atual: só a luz
+        x, y, w, h = m["q"]
+        partes.append(f'<rect x="{x - 1.5:.1f}" y="{y - 1.5:.1f}" width="{w + 3:.1f}" height="{h + 3:.1f}" rx="5.5" fill="none" stroke="#ffd23f" '
+                      f'stroke-width="3" stroke-opacity=".22">{respira(".08", ".40")}</rect>')
+    if pct:  # percentual: sobe de 0% até o valor em 1,4 s, freando no fim, e para
+        mf = _medir(folha(True), ch)
+        sprite = _foto64(folha(False), *mf["card"], 32, ch)
+        defs = f'<image id="sp" width="{mf["card"][0]:.0f}" height="{mf["card"][1]:.0f}" href="data:image/png;base64,{sprite}" xlink:href="data:image/png;base64,{sprite}"/>'
+        quando = lambda v: 0.4 + 1.4 * (1 - (1 - v / pct) ** (1 / 2.2))
+        px, py = m["p"][0], m["p"][1]
+        for v, (sx, sy, sw, sh) in enumerate(mf["v"]):
+            if v == 0:
+                anim, op = f'<set attributeName="opacity" to="0" begin="{quando(1):.3f}s" fill="freeze"/>', "1"
+            elif v == pct:
+                anim, op = f'<set attributeName="opacity" to="1" begin="{quando(v):.3f}s" fill="freeze"/>', "0"
+            else:
+                anim, op = f'<set attributeName="opacity" to="1" begin="{quando(v):.3f}s" dur="{quando(v + 1) - quando(v):.3f}s"/>', "0"
+            partes.append(f'<clipPath id="v{v}"><rect x="{sx - 2:.1f}" y="{sy - 4:.1f}" width="{sw + 4:.1f}" height="{sh + 8:.1f}"/></clipPath>'
+                          f'<g opacity="{op}">{anim}<g transform="translate({px - sx:.1f} {py - sy:.1f})"><use href="#sp" xlink:href="#sp" clip-path="url(#v{v})"/></g></g>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}">'
+           f'<defs>{defs}</defs><image width="{W:.0f}" height="{H:.0f}" href="data:image/png;base64,{fundo}" xlink:href="data:image/png;base64,{fundo}"/>'
+           + "".join(partes) + "</svg>")
+    rel = f"agora/semana-{n:02d}.svg"
+    (IMG / rel).write_text(svg, encoding="utf-8")
+    return rel
+
 
 def img_titulo_projetos():
     return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">04</span><h2>Projetos em destaque</h2>
@@ -403,4 +502,8 @@ if __name__ == "__main__":
             print("ok", rel)
     if filtro in "topo.svg":
         print("ok", topo_animado(ch))
+    sem = [n for n in range(TOTAL + 1) if filtro in f"agora/semana-{n:02d}.svg"]
+    with ThreadPoolExecutor(6) as ex:
+        for rel in ex.map(lambda n: agora_animado(n, ch), sem):
+            print("ok", rel)
     print(len(lista), "imagens")

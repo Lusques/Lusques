@@ -1,14 +1,14 @@
 <!--
   README feito só de imagens. Todas estão prontas na pasta imagens/.
 
-  ★ Para avançar na trilha: troque o número em  imagens/agora/semana-NN.png
+  ★ Para avançar na trilha: troque o número em  imagens/agora/semana-NN.svg
     (NN = quantas semanas você já entregou, de 00 a 39). Mesmo número do repositório trilha-full-stack.
 
   A seção "No GitHub" se atualiza sozinha todo dia (.github/workflows/atualizar-github.yml).
 
   Para mudar textos, projetos ou ferramentas: edite ferramentas/gerar_imagens.py e rode
     python ferramentas/gerar_imagens.py
-  O topo é animado (imagens/topo.svg, terminal digitando): sai do mesmo script.
+  O topo é animado (imagens/topo.svg, terminal digitando) e o Agora também (semana-NN.svg): saem do mesmo script.
   Depois aumente o ?v=N das imagens que mudaram (senão o navegador mostra a versão antiga).
   Regra do visual: nenhum texto abaixo de 16 px na tela.
 -->
@@ -28,7 +28,7 @@
 <p align="center">
   <a href="https://github.com/Lusques/trilha-full-stack">
     <!-- ★ troque o número abaixo -->
-    <img src="imagens/agora/semana-00.png" width="100%" alt="Agora: progresso na trilha full stack, fase por fase">
+    <img src="imagens/agora/semana-00.svg" width="100%" alt="Agora: progresso na trilha full stack, fase por fase">
   </a>
 </p>
 
