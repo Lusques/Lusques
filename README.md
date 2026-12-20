@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="imagens/sobre.png?v=4" width="100%" alt="Sobre mim: desenvolvedor full stack pleno com 5 anos de experiência; domino o front-end com Angular, Vue.js, TypeScript e WordPress e atuo no back-end com PHP e Yii; aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
+  <img src="imagens/sobre.png?v=5" width="100%" alt="Sobre mim: desenvolvedor full stack pleno com 5 anos de experiência; domino o front-end com Angular, Vue.js, TypeScript e WordPress e atuo no back-end com PHP e Yii; aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
 </p>
 
 <p align="center">
