@@ -16,17 +16,17 @@ E = html.escape
 
 # ---------------------------------------------------------------- dados
 NOME = "Lucas Silva"
-CARGO = "Desenvolvedor full stack · base forte no front-end, aprofundando o back-end"
-FRASE = "Transformo ideias em interfaces que encantam, e cuido também das APIs, bancos e servidores por trás delas."
+CARGO = "Desenvolvedor full stack pleno · base forte no front-end, aprofundando o back-end"
+FRASE = "Transformo ideias em interfaces que encantam."
 
 SOBRE = [
-    "Sou desenvolvedor full stack com base forte no front-end: <b>5 anos</b> construindo interfaces em <b>Angular</b>, "
-    "<b>Vue.js</b>, <b>TypeScript</b> e <b>WordPress</b>. Hoje trabalho também no back-end, principalmente com <b>PHP</b> "
+    "Sou desenvolvedor full stack pleno, com <b>5 anos</b> de experiência. Domino o front-end com <b>Angular</b>, "
+    "<b>Vue.js</b>, <b>TypeScript</b> e <b>WordPress</b>, e no trabalho atual atuo também no back-end com <b>PHP</b> "
     "e o framework <b>Yii</b>. Cuido de performance, acessibilidade e de uma experiência que funciona bem em qualquer tela.",
-    "Agora estou aprofundando o back-end: <b>Node.js</b>, <b>bancos de dados</b>, <b>arquitetura</b> e <b>nuvem</b>, "
-    "revisando os fundamentos pelo caminho. Os estudos ficam registrados em público no repositório da trilha.",
+    "Agora estou aprofundando o back-end: fecho as lacunas que a prática deixou e fortaleço a base em <b>Node.js</b>, "
+    "<b>bancos de dados</b>, <b>arquitetura</b> e <b>nuvem</b>. Os estudos ficam registrados em público no repositório da trilha.",
 ]
-NUMEROS = [("5", "anos de experiência com desenvolvimento"), ("3", "frameworks principais: Angular, Vue e Yii"), ("2", "lados do código: front-end e back-end")]
+NUMEROS = [("5", "anos de experiência com desenvolvimento"), ("3", "frameworks principais: Angular, Vue e Yii"), ("2", "anos de experiência com back-end")]
 
 # (nome, cor da bolinha)
 STACK_HOJE = [("Angular", "#dd0031"), ("Vue.js", "#42b883"), ("PHP", "#777bb4"), ("Yii", "#40b3d8"),
@@ -38,7 +38,7 @@ STACK_ESTUDO = [("Node.js", "#5fa04e"), ("Express", "#bbbbbb"), ("PostgreSQL", "
 
 # Projetos em destaque: um card por projeto (imagens/projetos/<arquivo>.png)
 PROJETOS = [
-    dict(arquivo="trilha-diaria", nome="Trilha diária", status="Em uso",
+    dict(arquivo="trilha-diaria", nome="Trilha diária", status="App Android",
          url="https://github.com/Lusques/trilha-diaria-app", stack=["JavaScript", "Capacitor", "Supabase", "Android"],
          texto="App pessoal que me cobra a estudar todo dia: missões, ofensiva, cards de revisão e alertas "
                "no celular. Feito para Android, com login e dados na nuvem."),
@@ -93,7 +93,7 @@ def pagina(corpo, largura):
 
 
 def img_topo():
-    term = [("$", "whoami"), ("", "lucas · 5 anos de front-end"), ("$", "stack --hoje"),
+    term = [("$", "whoami"), ("", "lucas · full stack pleno"), ("$", "stack --hoje"),
             ("", "angular vue php yii"), ("$", "estudando --agora"), ("", "fundamentos node postgres aws"), ("$", "")]
     linhas = "".join(
         f"<div><span style='color:var(--yel)'>{p}</span> <span style='color:{'#fff' if p else '#a9bbff'}'>{E(t)}</span>"
@@ -103,7 +103,7 @@ def img_topo():
 <div class="card" style="padding:30px 30px;background:radial-gradient(120% 140% at 0% 0%,#1a3bc7 0%,#12205e 45%,#0b1020 100%);border-color:#2a3a7a;display:flex;gap:26px;align-items:center">
  <div class="grade"></div>
  <div style="flex:1;position:relative">
-  <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600">// full stack · front-end de coração</div>
+  <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600">// 5 anos construindo para a web</div>
   <div style="font-size:54px;font-weight:800;line-height:1.02;margin:10px 0 12px;letter-spacing:-1.5px">{E(NOME)}</div>
   <div style="font-size:18px;font-weight:600;color:#d3dcff;line-height:1.4">{re.sub(r'(\S+-\S+)', r"<span style='white-space:nowrap'>\1</span>", E(CARGO))}</div>
   <div style="font-size:16px;color:#b8c2e6;margin-top:10px;line-height:1.55">{E(FRASE)}</div>
@@ -142,7 +142,7 @@ def img_titulo_projetos():
 
 
 COR_STATUS = {"Em andamento": ("#1640d6", "#fff"), "Concluído": ("#1f9d55", "#fff"),
-              "Teste técnico": ("#ffd23f", "#15161c"), "Em uso": ("#1f9d55", "#fff"), "Estudo": ("#2a3566", "#dfe5ff")}
+              "Teste técnico": ("#ffd23f", "#15161c"), "App Android": ("#1f9d55", "#fff"), "Estudo": ("#2a3566", "#dfe5ff")}
 
 
 def img_projeto(p):
@@ -164,7 +164,7 @@ def img_reservado():
  <div style="width:74px;height:74px;border-radius:50%;border:2.5px dashed var(--yel);display:flex;align-items:center;justify-content:center;color:var(--yel);font:400 46px Poppins;line-height:1;position:relative">+</div>
  <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600;margin-top:18px;position:relative">// espaço reservado</div>
  <div style="font-size:24px;font-weight:700;margin:8px 0 8px;letter-spacing:-.4px;position:relative">Próximo destaque</div>
- <div style="font-size:16px;line-height:1.55;color:var(--mut);max-width:300px;position:relative">Guardado para o próximo projeto que merecer aparecer aqui.</div>
+ <div style="font-size:16px;line-height:1.55;color:var(--mut);max-width:300px;position:relative">Em breve, um novo projeto.</div>
 </div>""", MEIA), 500
 
 

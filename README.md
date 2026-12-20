@@ -12,11 +12,11 @@
 -->
 
 <p align="center">
-  <img src="imagens/topo.png?v=3" width="100%" alt="Lucas Silva, desenvolvedor full stack com base forte no front-end, aprofundando o back-end">
+  <img src="imagens/topo.png?v=4" width="100%" alt="Lucas Silva, desenvolvedor full stack pleno com base forte no front-end, aprofundando o back-end">
 </p>
 
 <p align="center">
-  <img src="imagens/sobre.png?v=3" width="100%" alt="Sobre mim: desenvolvedor full stack com 5 anos de front-end em Angular, Vue.js, TypeScript e WordPress, hoje também no back-end com PHP e Yii, aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
+  <img src="imagens/sobre.png?v=4" width="100%" alt="Sobre mim: desenvolvedor full stack pleno com 5 anos de experiência; domino o front-end com Angular, Vue.js, TypeScript e WordPress e atuo no back-end com PHP e Yii; aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
 </p>
 
 <p align="center">
@@ -28,13 +28,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lusques/trilha-diaria-app"><img src="imagens/projetos/trilha-diaria.png?v=1" width="49%" alt="Trilha diária: app Android para estudar todo dia"></a>
+  <a href="https://github.com/Lusques/trilha-diaria-app"><img src="imagens/projetos/trilha-diaria.png?v=2" width="49%" alt="Trilha diária: app Android para estudar todo dia"></a>
   <a href="https://github.com/Lusques/trilha-full-stack"><img src="imagens/projetos/trilha-full-stack.png?v=3" width="49%" alt="Trilha Full Stack"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png?v=3" width="49%" alt="iGaming Dashboard"></a>
-  <img src="imagens/projetos/reservado.png?v=1" width="49%" alt="Espaço reservado para o próximo projeto em destaque">
+  <img src="imagens/projetos/reservado.png?v=2" width="49%" alt="Espaço reservado para o próximo projeto em destaque">
 </p>
 
 <p align="center">
