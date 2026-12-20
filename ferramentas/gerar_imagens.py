@@ -1,11 +1,10 @@
 """Gera todas as imagens do README do perfil (pasta imagens/).
 
 Uso:  python ferramentas/gerar_imagens.py            (gera tudo)
-      python ferramentas/gerar_imagens.py agora       (só as que têm "agora" no nome)
+      python ferramentas/gerar_imagens.py projetos    (só as que têm "projetos" no nome)
 
 Para mudar um texto, edite os dados abaixo e rode de novo.
-Para avançar na trilha, NÃO precisa rodar nada: troque o número em
-imagens/agora/semana-NN.png no README.md.
+O progresso da trilha fica no repositório trilha-full-stack, não aqui.
 """
 import html, pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -17,18 +16,17 @@ E = html.escape
 
 # ---------------------------------------------------------------- dados
 NOME = "Lucas Silva"
-CARGO = "Desenvolvedor front-end pleno · reforçando a base rumo ao full stack"
-FRASE = "Transformo ideias em interfaces que encantam. Agora também nas APIs, bancos e servidores por trás delas."
+CARGO = "Desenvolvedor full stack · base forte no front-end, aprofundando o back-end"
+FRASE = "Transformo ideias em interfaces que encantam, e cuido também das APIs, bancos e servidores por trás delas."
 
 SOBRE = [
-    "Sou desenvolvedor front-end pleno, com <b>5 anos</b> construindo interfaces em <b>Angular</b>, <b>Vue.js</b>, "
-    "<b>TypeScript</b> e <b>WordPress</b>. Atualmente trabalho principalmente com <b>PHP</b> e o framework <b>Yii</b>. "
-    "Cuido de performance, acessibilidade e de uma experiência que funciona bem em qualquer tela.",
-    "Hoje estou num processo de evolução: comecei uma trilha de estudos para <b>revisar os fundamentos</b> "
-    "(como a web funciona, HTTP, redes), <b>fechar as lacunas</b> que a prática deixou e avançar para "
-    "<b>back-end</b>, <b>bancos de dados</b>, <b>arquitetura</b> e <b>nuvem</b>. Registro cada passo em público.",
+    "Sou desenvolvedor full stack com base forte no front-end: <b>5 anos</b> construindo interfaces em <b>Angular</b>, "
+    "<b>Vue.js</b>, <b>TypeScript</b> e <b>WordPress</b>. Hoje trabalho também no back-end, principalmente com <b>PHP</b> "
+    "e o framework <b>Yii</b>. Cuido de performance, acessibilidade e de uma experiência que funciona bem em qualquer tela.",
+    "Agora estou aprofundando o back-end: <b>Node.js</b>, <b>bancos de dados</b>, <b>arquitetura</b> e <b>nuvem</b>, "
+    "revisando os fundamentos pelo caminho. Os estudos ficam registrados em público no repositório da trilha.",
 ]
-NUMEROS = [("5", "anos de front-end"), ("3", "frameworks principais: Angular, Vue e Yii"), ("39", "semanas de estudo para fechar lacunas e evoluir")]
+NUMEROS = [("5", "anos de experiência com desenvolvimento"), ("3", "frameworks principais: Angular, Vue e Yii"), ("2", "lados do código: front-end e back-end")]
 
 # (nome, cor da bolinha)
 STACK_HOJE = [("Angular", "#dd0031"), ("Vue.js", "#42b883"), ("PHP", "#777bb4"), ("Yii", "#40b3d8"),
@@ -40,6 +38,10 @@ STACK_ESTUDO = [("Node.js", "#5fa04e"), ("Express", "#bbbbbb"), ("PostgreSQL", "
 
 # Projetos em destaque: um card por projeto (imagens/projetos/<arquivo>.png)
 PROJETOS = [
+    dict(arquivo="trilha-diaria", nome="Trilha diária", status="Em uso",
+         url="https://github.com/Lusques/trilha-diaria-app", stack=["JavaScript", "Capacitor", "Supabase", "Android"],
+         texto="App pessoal que me cobra a estudar todo dia: missões, ofensiva, cards de revisão e alertas "
+               "no celular. Feito para Android, com login e dados na nuvem."),
     dict(arquivo="trilha-full-stack", nome="Trilha Full Stack", status="Em andamento",
          url="https://github.com/Lusques/trilha-full-stack", stack=["Fundamentos", "Node.js", "PostgreSQL", "AWS"],
          texto="Estudo em público: revisito os fundamentos da web para fechar lacunas e evoluo até "
@@ -49,12 +51,6 @@ PROJETOS = [
          texto="Dashboard de uma plataforma de iGaming reproduzido com fidelidade visual, "
                "com dados mockados simulando o consumo de uma API."),
 ]
-
-# Trilha (mesmas fases do repositório trilha-full-stack): (título, nº de semanas)
-FASES = [("Como a web e o computador funcionam", 4), ("JavaScript fora do navegador", 3), ("Banco de dados", 5),
-         ("Back-end com Node", 5), ("Testes e segurança", 4), ("Arquitetura", 5),
-         ("Infraestrutura, DevOps e nuvem", 6), ("Sistemas distribuídos e resiliência", 3), ("Juntar tudo", 4)]
-TOTAL = sum(n for _, n in FASES)
 
 CONTATOS = [  # (arquivo, rótulo, detalhe, ícone, cor)
     ("whatsapp", "WhatsApp", "mande uma mensagem", "mdi_whatsapp", "#25d366"),
@@ -107,9 +103,9 @@ def img_topo():
 <div class="card" style="padding:30px 30px;background:radial-gradient(120% 140% at 0% 0%,#1a3bc7 0%,#12205e 45%,#0b1020 100%);border-color:#2a3a7a;display:flex;gap:26px;align-items:center">
  <div class="grade"></div>
  <div style="flex:1;position:relative">
-  <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600">// front-end pleno → full stack</div>
+  <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600">// full stack · front-end de coração</div>
   <div style="font-size:54px;font-weight:800;line-height:1.02;margin:10px 0 12px;letter-spacing:-1.5px">{E(NOME)}</div>
-  <div style="font-size:18px;font-weight:600;color:#d3dcff;line-height:1.4">{E(CARGO)}</div>
+  <div style="font-size:18px;font-weight:600;color:#d3dcff;line-height:1.4">{re.sub(r'(\S+-\S+)', r"<span style='white-space:nowrap'>\1</span>", E(CARGO))}</div>
   <div style="font-size:16px;color:#b8c2e6;margin-top:10px;line-height:1.55">{E(FRASE)}</div>
  </div>
  <div class="mono" style="position:relative;width:330px;flex:none;background:rgba(5,8,20,.85);border:1.5px solid #34459a;border-radius:14px;box-shadow:7px 7px 0 var(--cob);margin-right:6px">
@@ -140,75 +136,13 @@ def img_stack():
  </div></div>""", LARG), 900
 
 
-def fase_atual(n):
-    """Fase da semana que está sendo feita (n = semanas entregues)."""
-    acum = 0
-    for i, (_, q) in enumerate(FASES):
-        if n < acum + q:
-            return i
-        acum += q
-    return len(FASES) - 1
-
-
-def img_agora(n):
-    """Linha do tempo vertical: a linha desce pintando até a fase atual; cada fase com os bloquinhos das semanas."""
-    pct = round(n * 100 / TOTAL)
-    fa = fase_atual(n)
-    fim = n >= TOTAL
-    acum = sum(q for _, q in FASES[:fa])
-    frac = 1 if fim else (n - acum) / FASES[fa][1]
-
-    def semana(s):  # s começa em 1
-        if s <= n:
-            return "background:var(--yel);border-color:var(--yel)"
-        if s == n + 1:
-            return "border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,210,63,.22)"
-        return "background:var(--pn);border-color:#33407a"
-
-    linhas, s = "", 0
-    for i, (t, q) in enumerate(FASES):
-        feita, atual = (i < fa or fim), (i == fa and not fim)
-        if feita:
-            st, rot = "background:var(--yel);border-color:var(--yel);color:#0b1020", "✓"
-            stat, cor = "<span style='color:#3ddc97'>concluída</span>", "#fff"
-        elif atual:
-            st, rot = "background:var(--bg);border-color:var(--yel);color:var(--yel);box-shadow:0 0 0 5px rgba(255,210,63,.18)", str(i)
-            stat, cor = "<span style='color:var(--yel)'>estudando</span>", "var(--yel)"
-        else:
-            st, rot = "background:var(--pn);border-color:var(--lin);color:var(--mut)", str(i)
-            stat, cor = "<span style='color:var(--mut)'>na fila</span>", "#c9d0ea"
-        cheio = 100 if feita else (frac * 100 if atual else 0)
-        trecho = "" if i == len(FASES) - 1 else f"""<div style="position:absolute;left:16px;top:38px;bottom:-12px;width:4px;background:var(--lin);border-radius:2px">
-      <div style="height:{cheio}%;background:linear-gradient(180deg,#ffd23f,#ffe27a);border-radius:2px"></div></div>"""
-        blocos = ""
-        for _ in range(q):
-            s += 1
-            blocos += f"<i style='display:block;width:16px;height:16px;border-radius:4px;border:2px solid;{semana(s)}'></i>"
-        linhas += f"""<div style="display:flex;align-items:center;gap:14px;position:relative;padding:6px 0">
-   <div style="width:36px;flex:none;position:relative;align-self:stretch;display:flex;align-items:center">{trecho}
-    <div style="width:36px;height:36px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono';position:relative;z-index:1;{st}">{rot}</div></div>
-   <div style="flex:1;min-width:0"><div style="font-size:17px;line-height:1.3;color:{cor};font-weight:{700 if atual else 500}">{E(t)}</div>
-    <div style="font-size:16px;color:var(--mut);margin-top:1px">fase {i} · {q} semanas</div></div>
-   <div style="width:124px;display:flex;gap:4px;flex:none">{blocos}</div><span style="width:96px;text-align:right;font-size:16px;font-weight:500;flex:none">{stat}</span></div>"""
-    if fim:
-        resumo = "<b style='color:var(--yel)'>Trilha concluída!</b> Base reforçada: agora sou full stack."
-    else:
-        resumo = f"{n} de {TOTAL} semanas entregues · fase {fa}: <b>{E(FASES[fa][0])}</b>"
-    return pagina(f"""<div class="card"><div class="sec"><span class="n">03</span><h2>Agora</h2><span class="dir">ver a trilha →</span></div>
- <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px">
-  <div style="font-size:54px;font-weight:800;color:var(--yel);letter-spacing:-2px;line-height:1">{pct}%</div>
-  <div><div style="font-size:19px;font-weight:700">Reforçando a base, rumo ao full stack</div>
-  <div style="font-size:16px;color:#d3d9f0;margin-top:3px;line-height:1.45">{resumo}</div></div></div>
- <div>{linhas}</div></div>""", LARG), 1400
-
-
 def img_titulo_projetos():
-    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">04</span><h2>Projetos em destaque</h2>
+    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">03</span><h2>Projetos em destaque</h2>
  <span class="dir">clique no card</span></div></div>""", LARG), 300
 
 
 COR_STATUS = {"Em andamento": ("#1640d6", "#fff"), "Concluído": ("#1f9d55", "#fff"),
-              "Teste técnico": ("#ffd23f", "#15161c"), "Estudo": ("#2a3566", "#dfe5ff")}
+              "Teste técnico": ("#ffd23f", "#15161c"), "Em uso": ("#1f9d55", "#fff"), "Estudo": ("#2a3566", "#dfe5ff")}
 
 
 def img_projeto(p):
@@ -224,8 +158,18 @@ def img_projeto(p):
 </div>""", MEIA), 500
 
 
+def img_reservado():
+    return pagina("""<div class="card" style="height:360px;padding:22px;border:2px dashed #3a4780;background:rgba(11,16,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+ <div class="grade"></div>
+ <div style="width:74px;height:74px;border-radius:50%;border:2.5px dashed var(--yel);display:flex;align-items:center;justify-content:center;color:var(--yel);font:400 46px Poppins;line-height:1;position:relative">+</div>
+ <div class="mono" style="color:var(--yel);font-size:16px;font-weight:600;margin-top:18px;position:relative">// espaço reservado</div>
+ <div style="font-size:24px;font-weight:700;margin:8px 0 8px;letter-spacing:-.4px;position:relative">Próximo destaque</div>
+ <div style="font-size:16px;line-height:1.55;color:var(--mut);max-width:300px;position:relative">Guardado para o próximo projeto que merecer aparecer aqui.</div>
+</div>""", MEIA), 500
+
+
 def img_titulo_github():
-    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">05</span><h2>No GitHub</h2>
+    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">04</span><h2>No GitHub</h2>
  <span class="dir">atualiza sozinho todo dia</span></div></div>""", LARG), 300
 
 
@@ -279,8 +223,8 @@ def render(rel, doc, altura, ch):
 def todas():
     lista = [("topo.png", *img_topo()), ("sobre.png", *img_sobre()), ("ferramentas.png", *img_stack()),
              ("projetos.png", *img_titulo_projetos()), ("github.png", *img_titulo_github()), ("contato.png", *img_contato())]
-    lista += [(f"agora/semana-{n:02d}.png", *img_agora(n)) for n in range(TOTAL + 1)]
     lista += [(f"projetos/{p['arquivo']}.png", *img_projeto(p)) for p in PROJETOS]
+    lista.append(("projetos/reservado.png", *img_reservado()))
     lista += [(f"contato/{a}.png", *img_botao(r, d, i, c)) for a, r, d, i, c in CONTATOS]
     return lista
 

@@ -1,8 +1,7 @@
 <!--
   README feito só de imagens. Todas estão prontas na pasta imagens/.
 
-  ★ Para avançar na trilha: troque o número em  imagens/agora/semana-NN.png
-    (NN = quantas semanas você já entregou, de 00 a 39). Mesmo número do repositório trilha-full-stack.
+  O progresso da trilha fica no repositório trilha-full-stack, não aqui.
 
   A seção "No GitHub" se atualiza sozinha todo dia (.github/workflows/atualizar-github.yml).
 
@@ -13,11 +12,11 @@
 -->
 
 <p align="center">
-  <img src="imagens/topo.png?v=2" width="100%" alt="Lucas Silva, desenvolvedor front-end pleno, reforçando a base rumo ao full stack">
+  <img src="imagens/topo.png?v=3" width="100%" alt="Lucas Silva, desenvolvedor full stack com base forte no front-end, aprofundando o back-end">
 </p>
 
 <p align="center">
-  <img src="imagens/sobre.png?v=2" width="100%" alt="Sobre mim: 5 anos de front-end com Angular, Vue.js, TypeScript e WordPress, hoje trabalhando com PHP e Yii; agora numa trilha de estudos para revisar os fundamentos, fechar lacunas e avançar para back-end, bancos de dados, arquitetura e nuvem.">
+  <img src="imagens/sobre.png?v=3" width="100%" alt="Sobre mim: desenvolvedor full stack com 5 anos de front-end em Angular, Vue.js, TypeScript e WordPress, hoje também no back-end com PHP e Yii, aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
 </p>
 
 <p align="center">
@@ -25,23 +24,21 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lusques/trilha-full-stack">
-    <!-- ★ troque o número abaixo -->
-    <img src="imagens/agora/semana-00.png" width="100%" alt="Agora: progresso na trilha full stack, fase por fase">
-  </a>
+  <img src="imagens/projetos.png?v=3" width="100%" alt="Projetos em destaque">
 </p>
 
 <p align="center">
-  <img src="imagens/projetos.png?v=2" width="100%" alt="Projetos em destaque">
+  <a href="https://github.com/Lusques/trilha-diaria-app"><img src="imagens/projetos/trilha-diaria.png?v=1" width="49%" alt="Trilha diária: app Android para estudar todo dia"></a>
+  <a href="https://github.com/Lusques/trilha-full-stack"><img src="imagens/projetos/trilha-full-stack.png?v=3" width="49%" alt="Trilha Full Stack"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lusques/trilha-full-stack"><img src="imagens/projetos/trilha-full-stack.png?v=2" width="49%" alt="Trilha Full Stack"></a>
-  <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png?v=2" width="49%" alt="iGaming Dashboard"></a>
+  <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png?v=3" width="49%" alt="iGaming Dashboard"></a>
+  <img src="imagens/projetos/reservado.png?v=1" width="49%" alt="Espaço reservado para o próximo projeto em destaque">
 </p>
 
 <p align="center">
-  <img src="imagens/github.png?v=2" width="100%" alt="No GitHub">
+  <img src="imagens/github.png?v=3" width="100%" alt="No GitHub">
 </p>
 
 <p align="center">
