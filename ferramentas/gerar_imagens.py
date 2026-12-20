@@ -99,14 +99,30 @@ def pagina(corpo, largura):
             f"<body><div style='width:{largura}px'>{corpo}</div></body></html>")
 
 
-def img_topo():
-    term = [("$", "whoami"), ("", "lucas · full stack pleno"), ("$", "stack --hoje"),
-            ("", "angular vue php yii"), ("$", "estudando --agora"), ("", "fundamentos node postgres aws"), ("$", "")]
-    linhas = "".join(
-        f"<div><span style='color:var(--yel)'>{p}</span> <span style='color:{'#fff' if p else '#a9bbff'}'>{E(t)}</span>"
-        + ("<span style='display:inline-block;width:10px;height:18px;background:var(--yel);vertical-align:-3px'></span>" if p and not t else "")
-        + "</div>" for p, t in term)
-    return pagina(f"""
+TERMINAL = [("whoami", "lucas · full stack pleno"), ("stack --hoje", "angular vue php yii"),
+            ("estudando --agora", "fundamentos node postgres aws")]
+
+
+def img_topo(modo="normal"):
+    """modo: normal (PNG parado), base (terminal vazio), texto (só as letras do terminal), medir (posições em JSON)."""
+    ln = ""
+    for cmd, out in TERMINAL:
+        ln += (f"<div class='ln'><span class='p' style='color:var(--yel)'>$</span> <span class='c' style='color:#fff'>{E(cmd)}</span></div>"
+               f"<div class='ln'><span class='o' style='color:#a9bbff'>{E(out)}</span></div>")
+    if modo == "normal":
+        ln += ("<div class='ln'><span class='p' style='color:var(--yel)'>$</span> <span style='display:inline-block;width:10px;"
+               "height:18px;background:var(--yel);vertical-align:-3px'></span></div>")
+    else:
+        ln += "<div class='ln'><span class='p' style='color:var(--yel)'>$</span> <span class='c' style='color:#fff'>clear</span></div>"
+    extra = {"base": ".ln{visibility:hidden}",
+             "texto": ".card,.card *{visibility:hidden}.ln,.ln *{visibility:visible}"}.get(modo, "")
+    script = ""
+    if modo == "medir":
+        script = """<pre id="saida"></pre><script>document.fonts.ready.then(()=>{const c=document.querySelector('.card').getBoundingClientRect();
+const r=e=>{const b=e.getBoundingClientRect();return [b.left-c.left,b.top-c.top,b.width,b.height]};
+document.getElementById('saida').textContent='@@'+JSON.stringify({card:[c.width,c.height],
+p:[...document.querySelectorAll('.p')].map(r),c:[...document.querySelectorAll('.c')].map(r),o:[...document.querySelectorAll('.o')].map(r)})+'@@'})</script>"""
+    return pagina(f"""<style>{extra}</style>
 <div class="card" style="padding:30px 30px;background:radial-gradient(120% 140% at 0% 0%,#1a3bc7 0%,#12205e 45%,#0b1020 100%);border-color:#2a3a7a;display:flex;gap:26px;align-items:center">
  <div class="grade"></div>
  <div style="flex:1;position:relative">
@@ -118,9 +134,88 @@ def img_topo():
  <div class="mono" style="position:relative;width:330px;flex:none;background:rgba(5,8,20,.85);border:1.5px solid #34459a;border-radius:14px;box-shadow:7px 7px 0 var(--cob);margin-right:6px">
   <div style="padding:10px 14px;border-bottom:1.5px solid #26315c;display:flex;gap:7px">
    <i style="width:11px;height:11px;border-radius:50%;background:#ff5f57"></i><i style="width:11px;height:11px;border-radius:50%;background:#febc2e"></i><i style="width:11px;height:11px;border-radius:50%;background:#28c840"></i></div>
-  <div style="padding:12px 16px 14px;font-size:16px;line-height:1.7">{linhas}</div>
+  <div style="padding:12px 16px 14px;font-size:16px;line-height:1.7">{ln}</div>
  </div>
-</div>""", LARG), 600
+</div>{script}""", LARG), 600
+
+
+def topo_animado(ch):
+    """imagens/topo.svg: o topo com o terminal digitando. Fundo e letras são imagens (3x) dentro do SVG;
+    cada comando é revelado letra por letra; no fim digita "clear", limpa e recomeça."""
+    import base64, io, json
+    with tempfile.TemporaryDirectory() as tmp:
+        h = pathlib.Path(tmp) / "m.html"
+        h.write_text(img_topo("medir")[0], encoding="utf-8")
+        dom = subprocess.run([ch, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp}", "--virtual-time-budget=6000",
+                              "--window-size=900,600", "--dump-dom", h.as_uri()], capture_output=True, text=True, encoding="utf-8").stdout
+    m = json.loads(html.unescape(dom.split("@@")[1]))
+    W, H = m["card"]
+
+    def foto(modo):
+        with tempfile.TemporaryDirectory() as tmp:
+            h = pathlib.Path(tmp) / "p.html"
+            png = pathlib.Path(tmp) / "p.png"
+            h.write_text(img_topo(modo)[0], encoding="utf-8")
+            subprocess.run([ch, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000",
+                            *(["--no-sandbox"] if sys.platform.startswith("linux") else []),
+                            f"--user-data-dir={tmp}", "--force-device-scale-factor=3", "--virtual-time-budget=6000",
+                            "--window-size=900,600", f"--screenshot={png}", h.as_uri()], check=True, capture_output=True)
+            im = Image.open(png).convert("RGBA").crop((0, 0, round(W * 3), round(H * 3)))
+        buf = io.BytesIO()
+        im.quantize(colors=128 if modo == "base" else 64, method=Image.Quantize.FASTOCTREE).save(buf, "PNG", optimize=True)
+        return base64.b64encode(buf.getvalue()).decode()
+
+    fundo, letras = foto("base"), foto("texto")
+    VEL = 0.07
+    cw = m["c"][0][2] / len(TERMINAL[0][0])          # largura de um caractere (fonte monoespaçada)
+    t, ev = 0.6, []
+    for cmd, _ in TERMINAL:
+        ini = t; t += len(cmd) * VEL + 0.35
+        ev.append((ini, t)); t += 0.55
+    final = ev[-1][1]
+    clear_ini = final + 2.2
+    clear_fim = clear_ini + 5 * VEL + 0.35
+    T = clear_fim + 0.7
+    k = lambda x: f"{x / T:.4f}"
+    anim = lambda attr, kts, vals: (f'<animate attributeName="{attr}" dur="{T:.2f}s" repeatCount="indefinite" calcMode="discrete" '
+                                    f'keyTimes="{";".join(kts)}" values="{";".join(vals)}"/>')
+    def aparece(de, ate=clear_fim): return anim("opacity", ["0", k(de), k(ate)], ["0", "1", "0"])
+
+    partes, n = [], 0
+    def caixa(r, extra=""):
+        nonlocal n
+        n += 1
+        x, y, w, hh = r
+        partes.append(f'<clipPath id="k{n}"><rect x="{x - 2:.1f}" y="{y:.1f}" width="{w + 4:.1f}" height="{hh:.1f}">{extra}</rect></clipPath>')
+        return f"k{n}"
+    def digita(r, texto, ini):
+        x, y, w, hh = r
+        vals, kts = ["0"], ["0"]
+        for i in range(1, len(texto) + 1):
+            vals.append(f"{i * cw + 2:.1f}"); kts.append(k(ini + (i - 1) * VEL))
+        vals.append("0"); kts.append(k(clear_fim))
+        global_id = caixa((x, y, -4, hh), anim("width", kts, vals))
+        partes.append(f'<use href="#tx" clip-path="url(#{global_id})"/>')
+
+    for i, (cmd, _) in enumerate(TERMINAL):
+        idp = caixa(m["p"][i])
+        partes.append(f'<use href="#tx" clip-path="url(#{idp})"/>' if i == 0 else
+                      f'<g opacity="0">{aparece(ev[i - 1][1])}<use href="#tx" clip-path="url(#{idp})"/></g>')
+        digita(m["c"][i], cmd, ev[i][0])
+        ido = caixa(m["o"][i])
+        partes.append(f'<g opacity="0">{aparece(ev[i][1])}<use href="#tx" clip-path="url(#{ido})"/></g>')
+    idp = caixa(m["p"][-1])
+    partes.append(f'<g opacity="0">{aparece(final)}<use href="#tx" clip-path="url(#{idp})"/></g>')
+    digita(m["c"][-1], "clear", clear_ini)
+    cx, cy, _, ch_ = m["c"][-1]
+    partes.append(f'<g opacity="0">{aparece(final, clear_ini)}<rect x="{cx:.1f}" y="{cy + (ch_ - 18) / 2 + 1:.1f}" width="10" height="18" fill="#ffd23f">'
+                  '<animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="discrete" values="1;0"/></rect></g>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}">'
+           f'<defs><image id="tx" width="{W:.0f}" height="{H:.0f}" href="data:image/png;base64,{letras}" xlink:href="data:image/png;base64,{letras}"/></defs>'
+           f'<image width="{W:.0f}" height="{H:.0f}" href="data:image/png;base64,{fundo}" xlink:href="data:image/png;base64,{fundo}"/>'
+           + "".join(partes) + "</svg>")
+    (IMG / "topo.svg").write_text(svg, encoding="utf-8")
+    return "topo.svg"
 
 
 def img_sobre():
@@ -306,4 +401,6 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(6) as ex:
         for rel in ex.map(lambda x: render(x[0], x[1], x[2], ch), lista):
             print("ok", rel)
+    if filtro in "topo.svg":
+        print("ok", topo_animado(ch))
     print(len(lista), "imagens")

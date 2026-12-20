@@ -8,12 +8,13 @@
 
   Para mudar textos, projetos ou ferramentas: edite ferramentas/gerar_imagens.py e rode
     python ferramentas/gerar_imagens.py
+  O topo é animado (imagens/topo.svg, terminal digitando): sai do mesmo script.
   Depois aumente o ?v=N das imagens que mudaram (senão o navegador mostra a versão antiga).
   Regra do visual: nenhum texto abaixo de 16 px na tela.
 -->
 
 <p align="center">
-  <img src="imagens/topo.png?v=4" width="100%" alt="Lucas Silva, desenvolvedor full stack pleno com base forte no front-end, aprofundando o back-end">
+  <img src="imagens/topo.svg?v=1" width="100%" alt="Lucas Silva, desenvolvedor full stack pleno com base forte no front-end, aprofundando o back-end">
 </p>
 
 <p align="center">
