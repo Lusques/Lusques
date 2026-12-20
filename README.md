@@ -1,7 +1,8 @@
 <!--
   README feito só de imagens. Todas estão prontas na pasta imagens/.
 
-  O progresso da trilha fica no repositório trilha-full-stack, não aqui.
+  ★ Para avançar na trilha: troque o número em  imagens/agora/semana-NN.png
+    (NN = quantas semanas você já entregou, de 00 a 39). Mesmo número do repositório trilha-full-stack.
 
   A seção "No GitHub" se atualiza sozinha todo dia (.github/workflows/atualizar-github.yml).
 
@@ -24,7 +25,14 @@
 </p>
 
 <p align="center">
-  <img src="imagens/projetos.png?v=3" width="100%" alt="Projetos em destaque">
+  <a href="https://github.com/Lusques/trilha-full-stack">
+    <!-- ★ troque o número abaixo -->
+    <img src="imagens/agora/semana-00.png" width="100%" alt="Agora: progresso na trilha full stack, fase por fase">
+  </a>
+</p>
+
+<p align="center">
+  <img src="imagens/projetos.png?v=4" width="100%" alt="Projetos em destaque">
 </p>
 
 <p align="center">
@@ -38,7 +46,7 @@
 </p>
 
 <p align="center">
-  <img src="imagens/github.png?v=3" width="100%" alt="No GitHub">
+  <img src="imagens/github.png?v=4" width="100%" alt="No GitHub">
 </p>
 
 <p align="center">

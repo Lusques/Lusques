@@ -1,10 +1,11 @@
 """Gera todas as imagens do README do perfil (pasta imagens/).
 
 Uso:  python ferramentas/gerar_imagens.py            (gera tudo)
-      python ferramentas/gerar_imagens.py projetos    (só as que têm "projetos" no nome)
+      python ferramentas/gerar_imagens.py agora       (só as que têm "agora" no nome)
 
 Para mudar um texto, edite os dados abaixo e rode de novo.
-O progresso da trilha fica no repositório trilha-full-stack, não aqui.
+Para avançar na trilha, NÃO precisa rodar nada: troque o número em
+imagens/agora/semana-NN.png no README.md.
 """
 import html, pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -51,6 +52,12 @@ PROJETOS = [
          texto="Dashboard de uma plataforma de iGaming reproduzido com fidelidade visual, "
                "com dados mockados simulando o consumo de uma API."),
 ]
+
+# Trilha (mesmas fases do repositório trilha-full-stack): (título, nº de semanas)
+FASES = [("Como a web e o computador funcionam", 4), ("JavaScript fora do navegador", 3), ("Banco de dados", 5),
+         ("Back-end com Node", 5), ("Testes e segurança", 4), ("Arquitetura", 5),
+         ("Infraestrutura, DevOps e nuvem", 6), ("Sistemas distribuídos e resiliência", 3), ("Juntar tudo", 4)]
+TOTAL = sum(n for _, n in FASES)
 
 CONTATOS = [  # (arquivo, rótulo, detalhe, ícone, cor)
     ("whatsapp", "WhatsApp", "mande uma mensagem", "mdi_whatsapp", "#25d366"),
@@ -136,8 +143,70 @@ def img_stack():
  </div></div>""", LARG), 900
 
 
+def fase_atual(n):
+    """Fase da semana que está sendo feita (n = semanas entregues)."""
+    acum = 0
+    for i, (_, q) in enumerate(FASES):
+        if n < acum + q:
+            return i
+        acum += q
+    return len(FASES) - 1
+
+
+def img_agora(n):
+    """Linha do tempo vertical: a linha desce pintando até a fase atual; cada fase com os bloquinhos das semanas."""
+    pct = round(n * 100 / TOTAL)
+    fa = fase_atual(n)
+    fim = n >= TOTAL
+    acum = sum(q for _, q in FASES[:fa])
+    frac = 1 if fim else (n - acum) / FASES[fa][1]
+
+    def semana(s):  # s começa em 1
+        if s <= n:
+            return "background:var(--yel);border-color:var(--yel)"
+        if s == n + 1:
+            return "border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,210,63,.22)"
+        return "background:var(--pn);border-color:#33407a"
+
+    linhas, s = "", 0
+    for i, (t, q) in enumerate(FASES):
+        feita, atual = (i < fa or fim), (i == fa and not fim)
+        if feita:
+            st, rot = "background:var(--yel);border-color:var(--yel);color:#0b1020", "✓"
+            stat, cor = "<span style='color:#3ddc97'>concluída</span>", "#fff"
+        elif atual:
+            st, rot = "background:var(--bg);border-color:var(--yel);color:var(--yel);box-shadow:0 0 0 5px rgba(255,210,63,.18)", str(i)
+            stat, cor = "<span style='color:var(--yel)'>estudando</span>", "var(--yel)"
+        else:
+            st, rot = "background:var(--pn);border-color:var(--lin);color:var(--mut)", str(i)
+            stat, cor = "<span style='color:var(--mut)'>na fila</span>", "#c9d0ea"
+        cheio = 100 if feita else (frac * 100 if atual else 0)
+        trecho = "" if i == len(FASES) - 1 else f"""<div style="position:absolute;left:16px;top:38px;bottom:-12px;width:4px;background:var(--lin);border-radius:2px">
+      <div style="height:{cheio}%;background:linear-gradient(180deg,#ffd23f,#ffe27a);border-radius:2px"></div></div>"""
+        blocos = ""
+        for _ in range(q):
+            s += 1
+            blocos += f"<i style='display:block;width:16px;height:16px;border-radius:4px;border:2px solid;{semana(s)}'></i>"
+        linhas += f"""<div style="display:flex;align-items:center;gap:14px;position:relative;padding:6px 0">
+   <div style="width:36px;flex:none;position:relative;align-self:stretch;display:flex;align-items:center">{trecho}
+    <div style="width:36px;height:36px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono';position:relative;z-index:1;{st}">{rot}</div></div>
+   <div style="flex:1;min-width:0"><div style="font-size:17px;line-height:1.3;color:{cor};font-weight:{700 if atual else 500}">{E(t)}</div>
+    <div style="font-size:16px;color:var(--mut);margin-top:1px">fase {i} · {q} semanas</div></div>
+   <div style="width:124px;display:flex;gap:4px;flex:none">{blocos}</div><span style="width:96px;text-align:right;font-size:16px;font-weight:500;flex:none">{stat}</span></div>"""
+    if fim:
+        resumo = "<b style='color:var(--yel)'>Trilha concluída!</b> Base reforçada: agora sou full stack."
+    else:
+        resumo = f"{n} de {TOTAL} semanas entregues · fase {fa}: <b>{E(FASES[fa][0])}</b>"
+    return pagina(f"""<div class="card"><div class="sec"><span class="n">03</span><h2>Agora</h2><span class="dir">ver a trilha →</span></div>
+ <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px">
+  <div style="font-size:54px;font-weight:800;color:var(--yel);letter-spacing:-2px;line-height:1">{pct}%</div>
+  <div><div style="font-size:19px;font-weight:700">Reforçando a base, rumo ao full stack</div>
+  <div style="font-size:16px;color:#d3d9f0;margin-top:3px;line-height:1.45">{resumo}</div></div></div>
+ <div>{linhas}</div></div>""", LARG), 1400
+
+
 def img_titulo_projetos():
-    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">03</span><h2>Projetos em destaque</h2>
+    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">04</span><h2>Projetos em destaque</h2>
  <span class="dir">clique no card</span></div></div>""", LARG), 300
 
 
@@ -169,7 +238,7 @@ def img_reservado():
 
 
 def img_titulo_github():
-    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">04</span><h2>No GitHub</h2>
+    return pagina("""<div class="card" style="padding:18px 28px"><div class="sec" style="margin:0"><span class="n">05</span><h2>No GitHub</h2>
  <span class="dir">atualiza sozinho todo dia</span></div></div>""", LARG), 300
 
 
@@ -223,6 +292,7 @@ def render(rel, doc, altura, ch):
 def todas():
     lista = [("topo.png", *img_topo()), ("sobre.png", *img_sobre()), ("ferramentas.png", *img_stack()),
              ("projetos.png", *img_titulo_projetos()), ("github.png", *img_titulo_github()), ("contato.png", *img_contato())]
+    lista += [(f"agora/semana-{n:02d}.png", *img_agora(n)) for n in range(TOTAL + 1)]
     lista += [(f"projetos/{p['arquivo']}.png", *img_projeto(p)) for p in PROJETOS]
     lista.append(("projetos/reservado.png", *img_reservado()))
     lista += [(f"contato/{a}.png", *img_botao(r, d, i, c)) for a, r, d, i, c in CONTATOS]
