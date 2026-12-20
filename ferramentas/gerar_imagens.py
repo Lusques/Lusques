@@ -24,10 +24,10 @@ SOBRE = [
     "Sou desenvolvedor full stack pleno, com <b>5 anos</b> de experiência. Domino o front-end com <b>Angular</b>, "
     "<b>Vue.js</b>, <b>TypeScript</b> e <b>WordPress</b>, e no trabalho atual atuo também no back-end com <b>PHP</b> "
     "e o framework <b>Yii</b>. Cuido de performance, acessibilidade e de uma experiência que funciona bem em qualquer tela.",
-    "Agora estou aprofundando o back-end: fecho as lacunas que a prática deixou e fortaleço a base em <b>Node.js</b>, "
+    "Agora estou me aprofundando no back-end: fechando lacunas que a prática deixou e fortalecendo a base em <b>Node.js</b>, "
     "<b>bancos de dados</b>, <b>arquitetura</b> e <b>nuvem</b>. Os estudos ficam registrados em público no repositório da trilha.",
 ]
-NUMEROS = [("5", "anos de experiência com desenvolvimento"), ("3", "frameworks principais: Angular, Vue e Yii"), ("39", "semanas para revisar a base e aprofundar o back-end")]
+NUMEROS = [("5", "anos de experiência com desenvolvimento"), ("3", "frameworks principais: Angular, Vue e Yii"), ("39", "semanas para revisar\na base e aprofundar o\nback-end")]
 
 # (nome, cor da bolinha)
 STACK_HOJE = [("Angular", "#dd0031"), ("Vue.js", "#42b883"), ("PHP", "#777bb4"), ("Yii", "#40b3d8"),
@@ -127,7 +127,7 @@ def img_sobre():
     par = "".join(f"<p style='margin:0 0 12px;font-size:17px;line-height:1.65;color:#d3d9f0'>{p}</p>" for p in SOBRE)
     nums = "".join(f"""<div style="flex:1;background:var(--pn);border:1.5px solid var(--lin);border-radius:14px;padding:14px 16px">
    <div style="font-size:40px;font-weight:800;color:var(--yel);line-height:1">{n}</div>
-   <div style="font-size:16px;color:var(--mut);margin-top:6px;line-height:1.35">{re.sub(r'(\S+-\S+)', r"<span style='white-space:nowrap'>\1</span>", E(t))}</div></div>""" for n, t in NUMEROS)
+   <div style="font-size:16px;color:var(--mut);margin-top:6px;line-height:1.35">{re.sub(r'(\S+-\S+)', r"<span style='white-space:nowrap'>\1</span>", E(t)).replace(chr(10), '<br>')}</div></div>""" for n, t in NUMEROS)
     return pagina(f"""<div class="card"><div class="sec"><span class="n">01</span><h2>Sobre mim</h2></div>
  {par}<div style="display:flex;gap:12px;margin-top:18px">{nums}</div></div>""", LARG), 900
 
