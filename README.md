@@ -14,15 +14,15 @@
 -->
 
 <p align="center">
-  <img src="imagens/topo.svg?v=1" width="100%" alt="Lucas Silva, desenvolvedor full stack pleno com base forte no front-end, aprofundando o back-end">
+  <picture><img src="imagens/topo.svg?v=1" width="100%" alt="Lucas Silva, desenvolvedor full stack pleno com base forte no front-end, aprofundando o back-end"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/sobre.png?v=6" width="100%" alt="Sobre mim: desenvolvedor full stack pleno com 5 anos de experiência; domino o front-end com Angular, Vue.js, TypeScript e WordPress e atuo no back-end com PHP e Yii; aprofundando Node.js, bancos de dados, arquitetura e nuvem.">
+  <picture><img src="imagens/sobre.png?v=6" width="100%" alt="Sobre mim: desenvolvedor full stack pleno com 5 anos de experiência; domino o front-end com Angular, Vue.js, TypeScript e WordPress e atuo no back-end com PHP e Yii; aprofundando Node.js, bancos de dados, arquitetura e nuvem."></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/ferramentas.png?v=2" width="100%" alt="Ferramentas do dia a dia e o que estou estudando agora">
+  <picture><img src="imagens/ferramentas.png?v=2" width="100%" alt="Ferramentas do dia a dia e o que estou estudando agora"></picture>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <img src="imagens/projetos.png?v=4" width="100%" alt="Projetos em destaque">
+  <picture><img src="imagens/projetos.png?v=4" width="100%" alt="Projetos em destaque"></picture>
 </p>
 
 <p align="center">
@@ -43,33 +43,33 @@
 
 <p align="center">
   <a href="https://github.com/Lusques/reals-bet-frontend"><img src="imagens/projetos/igaming-dashboard.png?v=3" width="49%" alt="iGaming Dashboard"></a>
-  <img src="imagens/projetos/reservado.png?v=2" width="49%" alt="Espaço reservado para o próximo projeto em destaque">
+  <picture><img src="imagens/projetos/reservado.png?v=2" width="49%" alt="Espaço reservado para o próximo projeto em destaque"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/github.png?v=4" width="100%" alt="No GitHub">
+  <picture><img src="imagens/github.png?v=4" width="100%" alt="No GitHub"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/github/estatisticas.png" width="49%" alt="Estatísticas do GitHub">
+  <picture><img src="imagens/github/estatisticas.png" width="49%" alt="Estatísticas do GitHub"></picture>
   <a href="https://github.com/Lusques/trilha-full-stack/commits/main"><img src="imagens/github/ultimo-avanco.png" width="49%" alt="Último avanço na trilha"></a>
 </p>
 
 <p align="center">
-  <img src="imagens/github/por-mes.png" width="49%" alt="Contribuições por mês">
-  <img src="imagens/github/linguagens.png" width="49%" alt="Linguagens dos repositórios públicos">
+  <picture><img src="imagens/github/por-mes.png" width="49%" alt="Contribuições por mês"></picture>
+  <picture><img src="imagens/github/linguagens.png" width="49%" alt="Linguagens dos repositórios públicos"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/github/sequencia.png" width="100%" alt="Contribuições e sequência de dias seguidos">
+  <picture><img src="imagens/github/sequencia.png" width="100%" alt="Contribuições e sequência de dias seguidos"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/github/cobra.svg" width="100%" alt="Cobrinha comendo as contribuições">
+  <picture><img src="imagens/github/cobra.svg" width="100%" alt="Cobrinha comendo as contribuições"></picture>
 </p>
 
 <p align="center">
-  <img src="imagens/contato.png?v=2" width="100%" alt="Vamos conversar? Sempre aberto a uma boa conversa">
+  <picture><img src="imagens/contato.png?v=2" width="100%" alt="Vamos conversar? Sempre aberto a uma boa conversa"></picture>
 </p>
 
 <p align="center">
